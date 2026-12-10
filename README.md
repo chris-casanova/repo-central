@@ -1,4 +1,4 @@
-# Chris + Fer · HQ
+# Repo Central · Chris + Fer
 
 Repo central para administrar los negocios y proyectos que tenemos en común.
 Aquí vive **lo que decidimos, en qué estado va cada cosa y dónde está el código**.
@@ -18,7 +18,7 @@ Leyenda: 🟡 idea · 🟠 evaluando · 🟢 activo · 🔵 en pausa · ⚫ desc
 ## Estructura
 
 ```
-chris-fer-hq/
+repo-central/
 ├── negocios/            # una carpeta por negocio: estado, decisiones, próximos pasos
 │   └── _plantilla.md    # copia esto para un negocio nuevo
 ├── docs/
