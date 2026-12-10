@@ -1,0 +1,35 @@
+# Registro de repos relacionados con nuestros negocios.
+# sync_repos.py clona cada uno en ./repos/<nombre>
+# Usa URLs SSH (git@github.com:...) si ya tienes tu llave configurada; si no, https.
+# Deja url vacía ("") si todavía no existe o no la tienes: el script la salta.
+
+repos:
+  - nombre: my-pantry
+    url: ""                     # TODO Fer: poner la URL del repo de my-pantry
+    dueno: fer
+    negocio: my-pantry
+    descripcion: App de la comida de la casa con recetas (Node/React + API de Anthropic)
+
+  - nombre: qa-my-pantry-manual-testing
+    url: git@github.com:chris-casanova/qa-my-pantry-manual-testing.git
+    dueno: chris
+    negocio: my-pantry
+    descripcion: Plan y casos de prueba manuales de my-pantry
+
+  - nombre: sistema-kasanov
+    url: git@github.com:chris-casanova/sistema-kasanov.git
+    dueno: chris
+    negocio: general
+    descripcion: Centro de mando personal de Chris con agentes de IA
+
+  - nombre: Python-projects
+    url: git@github.com:chris-casanova/Python-projects.git
+    dueno: chris
+    negocio: general
+    descripcion: Proyectos de práctica en Python
+
+  # - nombre: mcp-cliente
+  #   url: ""
+  #   dueno: fer
+  #   negocio: mcp-consultoria
+  #   descripcion: Servidor MCP para conectar Claude con datos del cliente
