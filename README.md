@@ -9,7 +9,7 @@ El código de cada proyecto sigue en su propio repo; este repo los conecta.
 | Proyecto | Estado | Lidera | Carpeta | Repo de código |
 |---|---|---|---|---|
 | Análisis de mercados (bolsa + cripto) | 🟡 Idea / arrancando | Chris + Fer | [negocios/analisis-mercados](negocios/analisis-mercados) | este repo (`mercados/`) |
-| Tienda Pokémon TCG + lives TikTok | 🟡 Idea | Chris + Fer | [negocios/pokemon-tcg](negocios/pokemon-tcg) | — |
+| Tienda Pokémon TCG + lives TikTok | 🟠 Evaluando | Chris + Fer | [negocios/pokemon-tcg](negocios/pokemon-tcg) | — |
 | MCP + consultoría | 🟠 En evaluación | Fer | [negocios/mcp-consultoria](negocios/mcp-consultoria) | — |
 | my-pantry | 🟢 En desarrollo | Fer | [negocios/my-pantry](negocios/my-pantry) | ver `repos.yaml` |
 
