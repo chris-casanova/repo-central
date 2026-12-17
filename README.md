@@ -12,6 +12,7 @@ El código de cada proyecto sigue en su propio repo; este repo los conecta.
 | Tienda Pokémon TCG + lives TikTok | 🟡 Idea | Chris + Fer | [negocios/pokemon-tcg](negocios/pokemon-tcg) | — |
 | MCP + consultoría | 🟠 En evaluación | Fer | [negocios/mcp-consultoria](negocios/mcp-consultoria) | — |
 | my-pantry | 🟢 En desarrollo | Fer | [negocios/my-pantry](negocios/my-pantry) | ver `repos.yaml` |
+| Pipeline de vlog (grabaciones → cortos → publicación) | 🟢 Activo | Chris | [pipeline-de-vlog](pipeline-de-vlog) | este repo (`pipeline-de-vlog/`) |
 
 Leyenda: 🟡 idea · 🟠 evaluando · 🟢 activo · 🔵 en pausa · ⚫ descartado
 
@@ -28,6 +29,7 @@ repo-central/
 ├── scripts/
 │   └── sync_repos.py    # clona/actualiza todos los repos del registro en ./repos
 ├── mercados/            # código del análisis de bolsa y cripto
+├── pipeline-de-vlog/    # sistema de vlog: recorte, plan, preview y publicación
 ├── config/watchlist.yaml
 ├── reportes/            # salidas generadas (CSV / Markdown)
 └── tests/

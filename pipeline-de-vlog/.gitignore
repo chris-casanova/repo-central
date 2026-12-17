@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+# resultados y configuración personal
+salida/
+vlog.toml
+para_subir/
+# credenciales (nunca subirlas)
+client_secret*.json
+*.token.json
+.env
+.DS_Store
