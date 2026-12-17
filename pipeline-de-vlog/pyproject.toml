@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipeline-de-vlog"
+version = "0.1.0"
+description = "De grabaciones de un periodo a cortos, plan de publicaciones, preview y publicación."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # solo librería estándar + ffmpeg instalado en el sistema
+
+[project.optional-dependencies]
+transcripcion = ["faster-whisper>=1.0"]
+
+[project.scripts]
+vlog = "pipeline_vlog.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline_vlog*"]

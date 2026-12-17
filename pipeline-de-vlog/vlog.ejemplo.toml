@@ -1,0 +1,99 @@
+# Configuración de ejemplo del pipeline de vlog.
+# Copia este archivo como vlog.toml y cambia lo que quieras: lo que no pongas usa el valor por defecto.
+
+[proyecto]
+nombre = "Mi vlog"
+zona_horaria = "America/Merida"
+carpeta_salida = "salida"
+
+[ingesta]
+carpeta = "~/Movies/vlog"          # dónde dejas las grabaciones (puedes usar --entrada)
+extensiones = [".mp4", ".mov", ".m4v", ".mkv"]
+recursivo = true
+duracion_min_seg = 2.0              # ignora clips más cortos que esto
+
+[analisis]
+transcribir = "auto"                # auto: usa Whisper si está instalado · si · no
+modelo_whisper = "small"            # tiny | base | small | medium | large-v3 (más grande = mejor y más lento)
+idioma = "es"
+umbral_escena = 0.3                 # sensibilidad a cambios de escena (0-1)
+silencio_db = -38.0                 # por debajo de esto se considera silencio
+
+[momentos]
+duracion_min = 8                    # segundos
+duracion_max = 45                   # TikTok/Shorts rinden mejor en 15-45 s
+max_por_clip = 3
+max_total = 12
+puntaje_min = 0.15
+palabras_clave = ["increíble", "mira", "wow", "no manches", "jajaja", "qué bonito"]
+
+[recorte]
+crf = 20                            # calidad: menor = mejor y más pesado
+preset = "veryfast"
+fps = 30
+resolucion_horizontal = [1920, 1080]
+resolucion_vertical = [1080, 1920]
+vertical_modo = "desenfoque"        # desenfoque: video completo con fondo borroso · recorte: llena la pantalla
+normalizar_audio = true
+lufs = -14.0                        # volumen estándar de YouTube/TikTok
+subtitulos_quemados = true
+fundido_seg = 0.25
+video_largo = true                  # además de los cortos, arma un resumen largo con capítulos
+largo_max_seg = 600
+trabajos = 2                        # renders en paralelo
+
+[plan]
+inicio = ""                         # vacío = día siguiente al fin del periodo
+horizonte_dias = 21
+orden = "puntaje"                   # puntaje (lo mejor primero) | cronologico
+plantilla_titulo = "{tema} | {fecha}"
+plantilla_titulo_largo = "{proyecto}: {periodo}"
+hashtags_base = ["#vlog", "#merida", "#yucatan"]
+
+[plan.hashtags_por_plataforma]
+youtube_shorts = ["#shorts"]
+tiktok = ["#fyp", "#parati"]
+instagram_reels = ["#reels"]
+
+[publicacion]
+modo = "simulacion"                 # simulacion | real  (real además exige --real al publicar)
+requiere_aprobacion = true
+youtube_privacidad = "private"      # private + fecha = YouTube lo publica solo a la hora del plan
+categoria_youtube = "22"
+tiktok_privacidad = "SELF_ONLY"
+carpeta_manual = "para_subir"
+
+# Cada plataforma: qué tipo de video (corto = vertical, largo = horizontal), qué días y a qué hora.
+# metodo = "api" publica con la API; "manual" deja video y texto listos en una carpeta.
+
+[[plataformas]]
+nombre = "youtube"
+tipo = "largo"
+dias = ["domingo"]
+horas = ["10:00"]
+max_por_dia = 1
+metodo = "api"
+
+[[plataformas]]
+nombre = "youtube_shorts"
+tipo = "corto"
+dias = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+horas = ["18:00"]
+max_por_dia = 1
+metodo = "api"
+
+[[plataformas]]
+nombre = "tiktok"
+tipo = "corto"
+dias = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+horas = ["19:00"]
+max_por_dia = 1
+metodo = "api"
+
+[[plataformas]]
+nombre = "instagram_reels"
+tipo = "corto"
+dias = ["martes", "jueves", "sabado"]
+horas = ["13:00"]
+max_por_dia = 1
+metodo = "manual"
